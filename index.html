@@ -232,7 +232,7 @@
         <div class="main text body">
             <h1 class="text h1">Hiya !</h1>
             <a class="secondary-button button text body" href="/wow">Check this out!</a>
-            Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content!
+            Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content!
         </div>
     </div>
 </body>
@@ -266,7 +266,6 @@
         animate()
     }
 
-
     let particles = [];
     class Particle { 
         constructor(x,y, index, vx, vy) {
@@ -279,6 +278,9 @@
         }
 
         update() {
+            // this.vy += 0.01
+            // this.x += 2 * this.vx;
+            // this.y += 2 * this.vy;
             this.x += this.vx;
             this.y += this.vy;
             this.age -= 1;
@@ -287,9 +289,34 @@
         draw() {
             ctx.globalAlpha = this.age / 30;
             let image = imageNodes[this.index];
-            ctx.drawImage(imageNodes[this.index], this.x, this.y);
+            ctx.drawImage(imageNodes[this.index], this.x - image.width / 2, this.y - image.height / 2);
         }
     }
+
+    let sparkleHoverElements = [];
+    let activeHoverIdx = 0;
+    let activeHovering = false;
+    const MAX_SPARKLE_TIME = 10;
+    let sparkleHoverTimer = MAX_SPARKLE_TIME;
+
+    document.addEventListener("DOMContentLoaded", (event) => {
+        sparkleHoverElements.push(document.getElementsByClassName("button"))
+        sparkleHoverElements.push(document.getElementsByClassName("little-button"))
+        console.log(sparkleHoverElements)
+        for (let i = 0; i < sparkleHoverElements.length; i++) {
+            // console.log(sparkleHoverElements)
+            for (let j = 0; j < sparkleHoverElements[i].length; j++) {
+                sparkleHoverElements[i][j].addEventListener("mouseover", (ev) => {
+                    activeHoverIdx = [i, j];
+                    activeHovering = true;
+                });
+                sparkleHoverElements[i][j].addEventListener("mouseout", (ev) => {
+                    activeHovering = false;
+                });
+            }
+
+        }
+    })
 
     let mousePosX = 0
     let mousePosY = 0
@@ -300,11 +327,6 @@
 
     document.addEventListener("mousemove", (event) => {
         sparkleMove(event.clientX, event.clientY);
-    });
-
-    document.addEventListener("touchmove", (event) => {
-        let touch = event.touches[0];
-        sparkleMove(touch.clientX, touch.clientY);
     });
 
     function sparkleMove(inputX, inputY) {
@@ -335,6 +357,28 @@
         ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
         if (!doSparkles) {
             return;
+        }
+        if (activeHovering) {
+            sparkleHoverTimer -= 1;
+            if (sparkleHoverTimer <= 0) {
+                sparkleHoverTimer = MAX_SPARKLE_TIME;
+                let hoverElem = sparkleHoverElements[activeHoverIdx[0]][activeHoverIdx[1]];
+                let bounds = hoverElem.getBoundingClientRect();
+                let x = bounds.x + Math.random() * bounds.width;
+                let y = bounds.y + Math.random() * bounds.height;
+                let vx = x - (bounds.x + bounds.width / 2);
+                vx *= 0.01
+                let vy = y - (bounds.y + bounds.height / 2);
+                vy *= 0.01
+                particles.push(new Particle(
+                    x, 
+                    y, 
+                    Math.floor(Math.random() * (imageCount - 1)), 
+                    vx, 
+                    vy
+                ));
+            }
+
         }
         for (let i = 0; i < particles.length; i++) {
             if (particles[i].age <= 0) {
