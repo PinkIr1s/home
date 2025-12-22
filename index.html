@@ -299,6 +299,14 @@
     let deltaTime = 0
 
     document.addEventListener("mousemove", (event) => {
+        sparkleMove(event);
+    });
+
+    document.addEventListener("touchmove", (event) => {
+        sparkleMove(event);
+    });
+
+    function sparkleMove(event) {
         mouseVelX = event.clientX - mousePosX;
         mouseVelY = event.clientY - mousePosY;
         mousePosX = event.clientX;
@@ -319,7 +327,7 @@
             mouseVelX * deltaTime + Math.random() - 0.5, 
             mouseVelY * deltaTime + Math.random() - 0.5
         ));
-    });
+    }
 
     function animate() {
         requestAnimationFrame(animate);
