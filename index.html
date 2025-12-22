@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --background: #1D271D;
+        --text: #E9C680;
+        --primary: #9BCB9B;
+        --secondary: #524362;
+        --accent: #B070B2;
+    }
+
+    #canvas {
+        width: 100%;
+        height: 100%;
+        /* display: block; */
+        position: absolute;
+        image-rendering: pixelated;
+        z-index: 1000;
+        pointer-events: none;
+    }
+
+    .text {
+        color: var(--text);
+        font-family: "JetBrains Mono", monospace;
+    }
+
+    .body {
+        position: relative;
+        font-size: 18px;
+    }
+
+    .text::selection {
+        background-color: var(--secondary);
+    }
+
+    .bold {
+        font-weight: bold;
+    }
+
+    body {
+        height: 100dvh;
+        margin: 0;
+        background: linear-gradient(140deg, #27271d, var(--background), #171f20);
+        background-attachment: fixed;
+        display: flex;
+        flex-direction: column;
+        /* padding: 10px;
+        box-sizing: border-box; */
+    }
+
+    .header {
+        position: relative;
+        height: 10%;
+        min-height: 4em;
+        width: 100%;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        /* border-bottom: 1px solid var(--text); */
+        padding: 20px;
+        box-sizing: border-box;
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .little-button {
+        width: 5em;
+        padding: 0.5em;
+        /* background-color: red; */
+        display: flex;
+        align-items: baseline;
+        justify-content: center;
+        border-radius: 10000em;
+        border: 1px solid var(--text);
+        user-select: none;
+        text-decoration: none;
+        transition: 100ms;
+    }
+
+    .little-button:hover {
+        background-color: rgba(0, 0, 0, 0.2);
+        cursor: pointer;
+    }
+
+    .button {
+        width: fit-content;
+        margin-bottom: 0.5em;
+        padding: 0.5em 0.8em;
+        display: flex;
+        align-items: baseline;
+        justify-content: center;
+        border-radius: 10000em;
+        border: 1px solid var(--text);
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        user-select: none;
+        text-decoration: none;
+        transition: 300ms;
+    }
+
+    .button:hover {
+        color: rgb(255, 236, 209);
+        box-shadow: 0 0 20px rgba(255, 236, 209, 0.8);
+        cursor: pointer;
+    }
+
+    .primary-button {
+        background: var(--primary);
+    }
+
+    .primary-button:hover {
+        background: var(--accent);
+    }
+
+    .secondary-button {
+        background: var(--secondary);
+    }
+
+    .secondary-button:hover {
+        background: var(--accent);
+    }
+    
+    .main {
+        width: 100%;
+        height: 100%;
+        padding-top: 3em;
+        padding-left: 20%;
+        padding-right: 20%;
+        box-sizing: border-box;
+        position: relative;
+    }
+
+    .container {
+        position: absolute;
+    }
+    
+    .sparkles-toggle {
+        position:absolute;
+        left: 1em;
+        display: flex;
+        align-items: center;
+        gap: 0.3em;
+    }
+
+     /* The switch - the box around the slider */
+    .switch {
+        position: relative;
+        display: inline-block;
+        width: 60px;
+        height: 34px;
+        scale: 0.8;
+    }
+
+    /* Hide default HTML checkbox */
+    .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    /* The slider */
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: var(--background);
+        border: 1px solid var(--text);
+        -webkit-transition: .4s;
+        transition: .4s;
+    }
+
+    .slider:before {
+        position: absolute;
+        content: "";
+        height: 26px;
+        width: 26px;
+        left: 4px;
+        bottom: 4px;
+        background-color: var(--text);
+        -webkit-transition: .4s;
+        transition: .4s;
+    }
+
+    input:checked + .slider {
+        background-color: var(--secondary);
+    }
+
+    input:focus + .slider {
+        box-shadow: 0 0 1px var(--secondary);
+    }
+
+    input:checked + .slider:before {
+        -webkit-transform: translateX(26px);
+        -ms-transform: translateX(26px);
+        transform: translateX(26px);
+    }
+
+    /* Rounded sliders */
+    .slider.round {
+        border-radius: 34px;
+    }
+
+    .slider.round:before {
+        border-radius: 50%;
+    } 
+
+</style>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    <div class="container">
+        <div class="header text body">
+            <div class="sparkles-toggle">
+                enable sparklies?
+                <label class="switch">
+                    <input type="checkbox" id="sparkles-checkbox" onchange="checkboxChanged('sparkles-checkbox')" checked>
+                    <span class="slider round"></span>
+                </label>
+            </div>
+            <a class="little-button text body" href="blog.html">blog</a>
+            •
+            <a class="little-button text body" href="art.html">art</a>
+            •
+            <a class="little-button text body" href="projects.html">projects</a>
+        </div>
+        <div class="main text body">
+            <h1 class="text h1">Hiya !</h1>
+            <a class="secondary-button button text body" href="/wow">Check this out!</a>
+            Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content! Hey guys welcome back to my youtube video please remember to like and subscribe, it really supports my content!
+        </div>
+    </div>
+</body>
+<script>
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth; 
+    canvas.height = window.innerHeight;
+
+    window.addEventListener("resize", () => {
+        canvas.width = window.innerWidth; 
+        canvas.height = window.innerHeight;
+    });
+
+    const imageCount = 18;
+    let imageNodes = createImageNodes(imageCount);
+    let doSparkles = true;
+
+    function createImageNodes(length) {
+        let imageNodes = [];
+        for (let i = 0; i < length; i++) {
+            let image = document.createElement("img");
+            image.src = "assets/sparkles/" + i + ".png";
+            imageNodes.push(image);
+        }
+        return imageNodes
+    }
+
+    imageNodes[imageCount - 1].onload = (event) => {
+        animate()
+    }
+
+
+    let particles = [];
+    class Particle { 
+        constructor(x,y, index, vx, vy) {
+            this.x = x; 
+            this.y = y;
+            this.index = index;
+            this.vx = vx;
+            this.vy = vy;
+            this.age = 30;
+        }
+
+        update() {
+            this.x += this.vx;
+            this.y += this.vy;
+            this.age -= 1;
+        }
+
+        draw() {
+            ctx.globalAlpha = this.age / 30;
+            let image = imageNodes[this.index];
+            ctx.drawImage(imageNodes[this.index], this.x, this.y);
+        }
+    }
+
+    let mousePosX = 0
+    let mousePosY = 0
+    let mouseVelX = 0
+    let mouseVelY = 0
+    let lastTime = Date.now()
+    let deltaTime = 0
+
+    document.addEventListener("mousemove", (event) => {
+        mouseVelX = event.clientX - mousePosX;
+        mouseVelY = event.clientY - mousePosY;
+        mousePosX = event.clientX;
+        mousePosY = event.clientY;
+        deltaTime = (Date.now() - lastTime) / 1000;
+        lastTime = Date.now();
+        if (deltaTime > 0.5) {
+            return;
+        }
+        if (!doSparkles) {
+            return;
+        }
+        const {x, y} = event;
+        particles.push(new Particle(
+            x, 
+            y, 
+            Math.floor(Math.random() * (imageCount - 1)), 
+            mouseVelX * deltaTime + Math.random() - 0.5, 
+            mouseVelY * deltaTime + Math.random() - 0.5
+        ));
+    });
+
+    function animate() {
+        requestAnimationFrame(animate);
+        ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+        if (!doSparkles) {
+            return;
+        }
+        for (let i = 0; i < particles.length; i++) {
+            if (particles[i].age <= 0) {
+                particles.splice(i, 1);
+            } else {
+                particles[i].update();
+                particles[i].draw();
+            }
+        }
+    }
+
+    function checkboxChanged(identifier) {
+        let checkboxElement = document.getElementById(identifier);
+        if (identifier === "sparkles-checkbox") {
+            doSparkles = checkboxElement.checked
+        }
+    }
+</script>
+</html>
