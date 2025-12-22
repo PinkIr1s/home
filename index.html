@@ -299,18 +299,19 @@
     let deltaTime = 0
 
     document.addEventListener("mousemove", (event) => {
-        sparkleMove(event);
+        sparkleMove(event.clientX, event.clientY);
     });
 
     document.addEventListener("touchmove", (event) => {
-        sparkleMove(event);
+        let touch = event.touches[0];
+        sparkleMove(touch.clientX, touch.clientY);
     });
 
-    function sparkleMove(event) {
-        mouseVelX = event.clientX - mousePosX;
-        mouseVelY = event.clientY - mousePosY;
-        mousePosX = event.clientX;
-        mousePosY = event.clientY;
+    function sparkleMove(inputX, inputY) {
+        mouseVelX = inputX - mousePosX;
+        mouseVelY = inputY - mousePosY;
+        mousePosX = inputX;
+        mousePosY = inputY;
         deltaTime = (Date.now() - lastTime) / 1000;
         lastTime = Date.now();
         if (deltaTime > 0.5) {
